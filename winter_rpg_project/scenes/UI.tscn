@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://ui_scene"]
+
+[ext_resource type="Script" path="res://scripts/UIScript.gd" id="1"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="HUDBackground" type="ColorRect" parent="."]
+color = Color(0.2, 0.2, 0.2, 0.7)
+size = Vector2(800, 80)
+position = Vector2(10, 10)
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_right = -10.0
+offset_bottom = 90.0
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUDBackground"]
+min_value = 0
+max_value = 100
+value = 100
+size = Vector2(200, 20)
+position = Vector2(10, 10)
+fill_mode = 2
+underlay = true
+
+[node name="HealthLabel" type="Label" parent="HUDBackground"]
+text = "Health: "
+position = Vector2(10, 12)
+size = Vector2(100, 20)
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="HUDBackground"]
+text = "Level: 1"
+position = Vector2(10, 35)
+size = Vector2(100, 20)
+vertical_alignment = 1
+
+[node name="ExperienceBar" type="TextureProgressBar" parent="HUDBackground"]
+min_value = 0
+max_value = 100
+value = 0
+size = Vector2(200, 10)
+position = Vector2(10, 60)
+fill_mode = 2
+underlay = true
+
+[node name="WeatherLabel" type="Label" parent="HUDBackground"]
+text = "Weather: Snowy"
+position = Vector2(250, 12)
+size = Vector2(200, 20)
+vertical_alignment = 1
+
+[node name="LocationLabel" type="Label" parent="HUDBackground"]
+text = "Location: Village"
+position = Vector2(250, 35)
+size = Vector2(200, 20)
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="HUDBackground"]
+text = "Day 1"
+position = Vector2(250, 60)
+size = Vector2(200, 15)
+vertical_alignment = 1

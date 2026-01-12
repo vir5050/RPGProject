@@ -1,0 +1,20 @@
+; Project configuration file for Winter RPG Game
+
+[application]
+
+config/name="Winter RPG"
+config/description="A winter-themed RPG game"
+config/icon="res://icon.png"
+
+[debug]
+
+collision/shape_color=Color( 1, 0.2, 0.2, 0.5 )
+
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=600
+window/stretch/mode="2d"
+window/stretch/scale_mode="canvas_items"
+window/stretch/aspect="expand"[application]
+run/main_scene="res://scenes/Game.tscn"
