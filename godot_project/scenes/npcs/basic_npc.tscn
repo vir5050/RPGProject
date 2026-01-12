@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://basic_npc"]
+
+[ext_resource type="Script" uid="uid://basic_npc_script" path="res://scripts/npc.gd"]
+
+[node name="BasicNPC" type="Interactable"]
+script = ExtResource("uid://basic_npc_script")
+interaction_distance = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource(1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource(2)
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.5
+height = 1.5
+
+[sub_resource type="CapsuleMesh" id="2"]
+radius = 0.5
+height = 1.5

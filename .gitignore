@@ -1,36 +1,32 @@
 ```
 # Godot-specific ignores
 *.import
-*.uid
+*.tscn.import
+*.gd.import
+*.png.import
+*.jpg.import
+*.res
+*.scn
 export_presets.cfg
-.godot/
+.rsync-filter
 
 # Build artifacts
-bin/
-export/
-dist/
-build/
+*.bin
+*.exe
+*.dll
+*.so
+*.dylib
 
 # Dependencies
-node_modules/
-vendor/
-
-# Editor/IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+addons/
+.cache/
 
 # Logs
 *.log
+
+# Editor
+.vscode/
+.idea/
 *.tmp
-
-# Environment
-.env
-.env.local
-*.env.*
-
-# OS
-.DS_Store
-Thumbs.db
+*.bak
 ```

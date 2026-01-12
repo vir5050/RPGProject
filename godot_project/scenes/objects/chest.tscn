@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://chest"]
+
+[ext_resource type="Script" uid="uid://chest_script" path="res://scripts/chest.gd"]
+
+[node name="Chest" type="Interactable"]
+script = ExtResource("uid://chest_script")
+interaction_distance = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource(1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource(2)
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(1.5, 1.0, 1.0)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(1.5, 1.0, 1.0)

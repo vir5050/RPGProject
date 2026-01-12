@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3 uid="uid://15"]
+
+[node name="World" type="Node3D"]
+
+[node name="Environment" type="DirectionalLight3D" parent="World"]
+rotation_degrees = Vector3(-45, 45, 0)
+light_energy = 1.5
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+mesh = SubResource(1)
+position = Vector3(0, -1, 0)
+scale = Vector3(10, 1, 10)
+
+[sub_resource type="PlaneMesh" id="1"]
+size = Vector2(10, 10)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="World"]
+nav_mesh = SubResource(2)
+
+[sub_resource type="NavigationMesh" id="2"]
+
+[node name="Collision" type="StaticBody3D" parent="World"]
+[position] = Vector3(0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Collision"]
+shape = SubResource(3)
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(10, 0.1, 10)
+
+[node name="Walls" type="Node3D" parent="World"]
+
+[node name="Wall1" type="MeshInstance3D" parent="World/Walls"]
+mesh = SubResource(4)
+position = Vector3(0, 2, -5)
+scale = Vector3(10, 4, 0.5)
+
+[node name="Wall2" type="MeshInstance3D" parent="World/Walls"]
+mesh = SubResource(4)
+position = Vector3(0, 2, 5)
+scale = Vector3(10, 4, 0.5)
+
+[node name="Wall3" type="MeshInstance3D" parent="World/Walls"]
+mesh = SubResource(4)
+position = Vector3(-5, 2, 0)
+scale = Vector3(0.5, 4, 10)
+
+[node name="Wall4" type="MeshInstance3D" parent="World/Walls"]
+mesh = SubResource(4)
+position = Vector3(5, 2, 0)
+scale = Vector3(0.5, 4, 10)
+
+[sub_resource type="BoxMesh" id="4"]
+size = Vector3(1, 1, 1)
+
+[node name="CollisionWalls" type="Node3D" parent="World"]
+
+[node name="Wall1Col" type="StaticBody3D" parent="World/CollisionWalls"]
+position = Vector3(0, 2, -5)
+
+[node name="Wall1ColShape" type="CollisionShape3D" parent="World/CollisionWalls/Wall1Col"]
+shape = SubResource(5)
+
+[sub_resource type="BoxShape3D" id="5"]
+size = Vector3(10, 4, 0.5)
+
+[node name="Wall2Col" type="StaticBody3D" parent="World/CollisionWalls"]
+position = Vector3(0, 2, 5)
+
+[node name="Wall2ColShape" type="CollisionShape3D" parent="World/CollisionWalls/Wall2Col"]
+shape = SubResource(5)
+
+[node name="Wall3Col" type="StaticBody3D" parent="World/CollisionWalls"]
+position = Vector3(-5, 2, 0)
+
+[node name="Wall3ColShape" type="CollisionShape3D" parent="World/CollisionWalls/Wall3Col"]
+shape = SubResource(6)
+
+[sub_resource type="BoxShape3D" id="6"]
+size = Vector3(0.5, 4, 10)
+
+[node name="Wall4Col" type="StaticBody3D" parent="World/CollisionWalls"]
+position = Vector3(5, 2, 0)
+
+[node name="Wall4ColShape" type="CollisionShape3D" parent="World/CollisionWalls/Wall4Col"]
+shape = SubResource(6)
