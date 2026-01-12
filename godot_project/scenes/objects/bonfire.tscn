@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bonfire"]
+
+[ext_resource type="Script" uid="uid://bonfire_script" path="res://scripts/bonfire.gd"]
+
+[node name="Bonfire" type="Interactable"]
+script = ExtResource("uid://bonfire_script")
+interaction_distance = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource(1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource(2)
+
+[sub_resource type="CylinderShape3D" id="1"]
+radius = 1.0
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="2"]
+radius = 1.0
+height = 0.3
+radial_segments = 16
