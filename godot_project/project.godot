@@ -1,0 +1,7 @@
+[application]
+config/name="RPG Game"
+config/main_scene="res://scenes/main_menu.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
+
+[rendering]
+environment/default_environment="res://default_env.tres"
