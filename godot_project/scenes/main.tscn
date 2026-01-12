@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://1"]
+
+[ext_resource type="Script" uid="uid://2" path="res://scripts/main_scene.gd"]
+[ext_resource type="Script" uid="uid://12" path="res://scripts/game_manager.gd"]
+[ext_resource type="PackedScene" uid="uid://3" path="res://scenes/player.tscn"]
+[ext_resource type="PackedScene" uid="uid://8" path="res://scenes/ui_inventory.tscn"]
+[ext_resource type="PackedScene" uid="uid://9" path="res://scenes/ui_quests.tscn"]
+[ext_resource type="PackedScene" uid="uid://10" path="res://scenes/ui_settings.tscn"]
+[ext_resource type="PackedScene" uid="uid://11" path="res://scenes/ui_dialogue.tscn"]
+[ext_resource type="PackedScene" uid="uid://15" path="res://scenes/world.tscn"]
+
+[node name="Main" type="Node"]
+script = ExtResource("uid://2")
+
+[node name="World" type="Node3D" parent="."]
+scene_file_path = "res://scenes/world.tscn"
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("uid://16")
+position = Vector3(0, 1, 0)
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("uid://12")
+
+[node name="InventoryUI" type="Control" parent="."]
+scene_file_path = "res://scenes/ui_inventory.tscn"
+visible = true
+
+[node name="QuestsUI" type="Control" parent="."]
+scene_file_path = "res://scenes/ui_quests.tscn"
+visible = true
+
+[node name="SettingsUI" type="Control" parent="."]
+scene_file_path = "res://scenes/ui_settings.tscn"
+visible = true
+
+[node name="DialogueUI" type="Control" parent="."]
+scene_file_path = "res://scenes/ui_dialogue.tscn"
+visible = true
+
+[ext_resource type="Script" uid="uid://16" path="res://scripts/player.gd"]
